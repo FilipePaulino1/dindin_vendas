@@ -1,0 +1,198 @@
+/*
+	Globals
+ */
+
+body {
+    background-color: purple;
+    color: yellow;
+   /* display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;*/
+    /*margin: 0;*/
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid;
+  border-color: #000 #0000;
+  animation: l1 1s infinite;
+}
+@keyframes l1 {to{transform: rotate(.5turn)}}
+
+.dindin_btn {
+	background-color: yellow;
+	color: black;
+	font-size: larger;
+	border: none;
+	border-radius: 1em;
+	cursor: pointer;
+
+	width: 3em;
+	height: 2em;
+}
+
+.item {
+	display: flex;
+	text-align: center;
+	align-items: center;
+	padding: 1em 1em;
+}
+
+.titulo_dindin {
+	display: flex;
+	flex-direction: column;
+	width: 15em;
+}
+
+/*
+	Estilos p/ área de login
+*/
+#login_area {
+	width: 100vw;
+	height: 100vh;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+#login_btn {
+	background-color: bisque;
+	padding: 5px;
+	margin: 0;
+	margin-top: 1em;
+
+	font-size: 20px;
+
+	transition: all 1s ease-out;
+}
+
+/*
+	Estilos para o calendário
+*/
+#calendar {
+	border-radius: 25px;
+	background-color: white;
+	width: min(500px, 90vw);
+	padding: 5px 20px;
+
+	display: grid;
+	grid-template-columns: repeat(7, 1fr); /* 7 dias por row (semana) */
+	gap: 5px 5px;
+
+	align-self: center;
+}
+
+#graph_mes, #graph_barras {
+	background-color: antiquewhite;
+	/*width: 100px;
+	height: 200px;*/
+}
+
+.cal_item {
+	container-type: inline-size;
+
+
+	/*aspect-ratio: 0.5;*/
+	border-radius: 5px;
+	background-color: antiquewhite;
+	color: black;
+	text-align: center;
+	align-items: center;
+}
+
+/*
+ 	Estilos para a área de edição de vendas do dia
+*/
+
+#horarios {
+	padding-left: 30px;
+	width: 90vw;
+	/*height: 100vh;*/
+	/*overflow: auto;*/
+
+	margin-bottom: 8rem; /* Bottom for FAB padding */
+}
+
+
+#horarios .venda {
+	display: flex;
+	align-items: stretch;
+	gap: 10px;
+}
+
+.venda .horas {
+	width: 100px;
+	justify-content: end;
+}
+
+.venda .item_venda {
+	background-color: antiquewhite;
+	border-radius: 5px;
+	padding: 10px 10px;
+
+	color: maroon;
+
+	display: flex;
+	flex-direction: column;
+
+	margin-bottom: 10px;
+	justify-content: start;
+}
+
+.item_venda .item_venda_grid {
+	display: grid;
+	grid-template-columns: repeat(2, max-content);
+}
+
+.item_venda_grid h2 {
+	margin-bottom: 0.1em;
+}
+
+
+.item_venda_grid h3 {
+	margin: 0.4em;
+}
+
+.item_venda button {
+	background-color: maroon;
+	color: bisque;
+
+	font-size: larger;
+	/*line-height: 1.2em;*/
+}
+
+.fab {
+	position: fixed;
+	right: 2rem;
+	bottom: 2rem;
+
+	font-size: 5rem;
+}
+
+#dlg_confirm > div {
+	display: flex;
+	flex-direction: column;
+
+	align-items: center;
+}
+
+#dlg_new_venda {
+	width: min(25rem, 80vw);
+	height: min(40rem, 90vh);
+
+	container-type: inline-size;
+	overflow: clip; /* no scroll */
+}
+
+#dlg_new_venda > #dialog_items_grid {
+	overflow: auto;
+	height: 59cqh;
+}
+

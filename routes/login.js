@@ -4,6 +4,10 @@ import { route } from "../routes.js";
 export function routeLogin() {
 	let innerHTML = '';
 
+	const urlParams = new URLSearchParams(window.location.search);
+	const defaultUrl = urlParams.get("supabase_url") || localStorage.getItem("supabase_url") || "";
+	const defaultApikey = urlParams.get("apikey") || localStorage.getItem("apikey") || "";
+
 	innerHTML = `
 	<div id="login_area">
 		<h1 style="margin-bottom: 0px;">Dindins Gourmet</h1>
@@ -15,7 +19,7 @@ export function routeLogin() {
 		style = "width: min(25em, 70vw); height: 1.2em;"
 		id = "supabase_url"
 		name = "url"
-		value = "${localStorage.getItem("supabase_url") || ""}"
+		value = "${defaultUrl}"
 		/>
 
 		<div style="padding: 0.2rem;"></div>
@@ -26,7 +30,7 @@ export function routeLogin() {
 		style = "width: min(25em, 70vw); height: 1.2em;"
 		id = "apikey"
 		name = "key"
-		value = "${localStorage.getItem("apikey") || ""}"
+		value = "${defaultApikey}"
 		/>
 		</div>
 

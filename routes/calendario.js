@@ -3,7 +3,7 @@ import { route } from "../routes.js";
 
 import { estatisticaVendas, grafoBarras } from "../components/estatistica.js";
 
-const MESES = ['Janeiro', 'Devereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
 export async function routeCalendario(mes) {
 	let innerHTML = '';
@@ -14,7 +14,7 @@ export async function routeCalendario(mes) {
 	<div id="calendar">
 	`;
 
-	for (const semana of ["D", "S", "T", "Q", "Q", "S", "S"]) {
+	for (const semana of ['<span style="color:red;">D</span>', "S", "T", "Q", "Q", "S", "S"]) {
 		innerHTML += `
 		<h1 style="color: black; text-align: center;">${semana}</h1>
 		`;
@@ -37,9 +37,10 @@ export async function routeCalendario(mes) {
 
 	const totalDinheiro = await database.getTotalMetodo('dinheiro', vendasMes);
 	const totalPIX = await database.getTotalMetodo('PIX', vendasMes);
+	const totalMes = await database.getTotalMes(mes, 2026);
 	innerHTML += `
 	<div style="display: flex; width: min(500px, 90vw); align-self: center;">
-	<h3 style="text-align: end;">Dinheiro: <span style="color:white">${totalDinheiro.toFixed(2)}</span> PIX: <span style="color:white;">${totalPIX.toFixed(2)}</span> Total mês: <span style="color:white;">${(await database.getTotalMes(mes, 2026)).toFixed(2)}</span> </h3>
+	<h3 style="text-align: end;">Dinheiro: <span style="color:white">${totalDinheiro.toFixed(2)}</span> PIX: <span style="color:white;">${totalPIX.toFixed(2)}</span> Total mês: <span style="color:white;">${totalMes.toFixed(2)}</span> </h3>
 	</div>
 	`;
 

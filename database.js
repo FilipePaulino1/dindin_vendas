@@ -112,7 +112,7 @@ export const database = {
 			items.push({
 				venda_id,
 				dindin_id: dindin.dindin_id,
-				quantidade: dindin.quantidade,
+				quantidade: parseInt(dindin.quantidade),
 				metodo: dindin.metodo
 			});
 		}

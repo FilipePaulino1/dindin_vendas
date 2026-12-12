@@ -5,7 +5,12 @@ import { estatisticaVendas, grafoBarras } from "../components/estatistica.js";
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
-export async function routeCalendario(mes) {
+function diasDoMes(mes, ano) {
+	return new Date(ano, mes, 0).getDate();
+
+}
+
+export async function routeCalendario(mes, ano) {
 	let innerHTML = '';
 
 	innerHTML += `
@@ -20,13 +25,22 @@ export async function routeCalendario(mes) {
 		`;
 	}
 
-	//TODO:
-	//	Mostrar os dias no espectro de cores vermelho <-> verde
-	//	onde verde indicas vendas acima da média, e vermelho baixo da média.
-	//
-	//	Mostrar quantidade de vendas logo abaixo do dia.
-	for (let dia=1; dia <= 30; dia++) {
-		innerHTML += await diaCard(dia, mes, 2026);
+	const primeiraSemana = (new Date(ano, mes-1, 1)).getDay();
+	if (primeiraSemana > 0) {
+		const prevMes = mes ? (mes-1) : 11;
+		const prevAno = mes ? ano : ano-1;
+
+		const diasDoPrev = diasDoMes(prevMes, prevAno);
+
+		//Precisamos mostrar os dias do mes anterior, mas "desativado"
+		for (let dia = diasDoPrev-(primeiraSemana-1); dia <= diasDoPrev; dia++) {
+			innerHTML += await diaCard(dia, prevMes, prevAno, true);
+		}
+	}
+
+	const dias = diasDoMes(mes, ano);
+	for (let dia=1; dia <= dias; dia++) {
+		innerHTML += await diaCard(dia, mes, ano);
 	}
 
 	innerHTML += '</div>'; //id = calendar
@@ -37,7 +51,7 @@ export async function routeCalendario(mes) {
 
 	const totalDinheiro = await database.getTotalMetodo('dinheiro', vendasMes);
 	const totalPIX = await database.getTotalMetodo('PIX', vendasMes);
-	const totalMes = await database.getTotalMes(mes, 2026);
+	const totalMes = await database.getTotalMes(mes, ano);
 	innerHTML += `
 	<div style="display: flex; width: min(500px, 90vw); align-self: center;">
 	<h3 style="text-align: end;">Dinheiro: <span style="color:white">${totalDinheiro.toFixed(2)}</span> PIX: <span style="color:white;">${totalPIX.toFixed(2)}</span> Total mês: <span style="color:white;">${totalMes.toFixed(2)}</span> </h3>
@@ -58,19 +72,20 @@ export async function routeCalendario(mes) {
 
 	document.getElementById("content").innerHTML = innerHTML;
 
-	await estatisticaVendas(document.getElementById("graph_mes").getContext("2d"), mes, 2026);
+	await estatisticaVendas(document.getElementById("graph_mes").getContext("2d"), mes, ano);
 	await grafoBarras(document.getElementById("graph_barras").getContext("2d"), vendasMes);
 }
 
-async function diaCard(dia, mes, ano) {
+async function diaCard(dia, mes, ano, disabled) {
 	const vendas_id = (await database.getVendas(dia, mes, ano))
 		.map(v => v.venda_id);
 
 	const itemVendas = await database.getItemVendas(vendas_id);
 	const quantidade = itemVendas.length===0 ? 0 : itemVendas.reduce((acc, item) => acc+item.quantidade, 0);
 
+	disabled = disabled ? "disabled" : "";
 	return `
-	<button class="cal_item" onclick="window.onClickDiaCard(${dia}, ${mes}, ${ano})">
+	<button class="cal_item ${disabled}" onclick="window.onClickDiaCard(${dia}, ${mes}, ${ano})" ${disabled}>
 		<span style="font-size: 80cqw;">${dia}</span>
 		<span style="font-size: 35cqw; text-align: center;">Vendas</span>
 		<span style="font-size: 60cqw;">${quantidade}</span>

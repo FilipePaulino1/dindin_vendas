@@ -40,8 +40,9 @@ export async function estatisticaVendas(ctx, mes, ano) {
 			.reduce((acc, item) => acc+item.quantidade, 0);
 	}
 
-	const dias = new Array(20).keys().map(x => x+1);
-	for (const dia of dias) {
+	const diasDoMes = (new Date(ano, mes, 0)).getDate();
+	const labels = [];
+	for (let dia = 1; dia <= diasDoMes; dia++) {
 		const vendasDiaID = vendasMes
 			.filter(v => v.dia.startsWith(`${ano}-${mes}-${(dia < 10) ? '0'+dia : dia}`))
 			.map(v => v.venda_id);
@@ -52,15 +53,14 @@ export async function estatisticaVendas(ctx, mes, ano) {
 		for (const dataset of datasets) {
 			dataset.data.push(somaDindinsDia(dataset.dindin_id, itemsDia));
 		}
-	}
 
-	console.log(`cremoso coco data = ${datasets.find(d => d.dindin_id === 1).data}`);
+		labels.push(String(dia));
+	}
 
 	new Chart(ctx, {
 		type: 'line',
 		data: {
-			//labels: [...dias].map(x => String(x)),
-			labels: ['1','2','3','4', '5', '6', '7', '8', '9'],
+			labels,
 			datasets: datasets
 		}
 	});

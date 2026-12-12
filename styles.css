@@ -105,6 +105,15 @@ body {
 	color: black;
 	text-align: center;
 	align-items: center;
+
+	position: relative; /*Keep overlay inside button*/
+}
+
+.cal_item.disabled::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(128, 128, 128, 0.5);
 }
 
 /*

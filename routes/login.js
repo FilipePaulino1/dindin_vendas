@@ -78,7 +78,7 @@ export function routeLogin() {
 				localStorage.setItem("supabase_url", supabase_url.value);
 				localStorage.setItem("apikey", apikey.value);
 
-				route.push('calendario', 12);
+				route.push('calendario', 12, 2026);
 			})
 			.catch(e => {
 				showLoadingIndicator(false);

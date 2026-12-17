@@ -174,11 +174,11 @@ function parseHoras(str) {
 function selectMetodoComponent(id) {
 	return `
 	<select id="${id}" nome="metodo de pagamento">
-		<option val="">desconhecido</option>
-		<option val="PIX">PIX</option>
-		<option val="dinheiro">dinheiro</option>
-		<option val="debito">cartao debito</option>
-		<option val="credito">cartao credito</option>
+		<option value="">desconhecido</option>
+		<option value="PIX">PIX</option>
+		<option value="dinheiro">dinheiro</option>
+		<option value="debito">cartao debito</option>
+		<option value="credito">cartao credito</option>
 	</select>
 	`;
 }

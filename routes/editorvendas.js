@@ -49,6 +49,14 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 	}
 }
 
+const iconMetodo = {
+	null: '<h3 style="color: maroon; text-align: end;">desconhecido</h3>',
+	'PIX': '<h3 style="color: green; text-align: end;">PIX</h3>',
+	'dinheiro': '<h3 class="icon" style="text-align: end;">💵</h3>',
+	'debito': '<h3 class="icon" style="text-align: end;">💳</h3>',
+	'credito': '<h3 class="icon" style="text-align: end;">💳</h3>'
+};
+
 async function cardVenda(promise, venda, itemVendas) {
 	const dindins = await database.getDindins();
 
@@ -64,13 +72,13 @@ async function cardVenda(promise, venda, itemVendas) {
 	innerHTML += `
 		<div class="item_venda">
 		<div class="item_venda_grid">
-		<h2>Sabor</h2> <h2>Quantidade</h2>
+		<h2>Sabor</h2> <h2>Quantidade</h2> <h2 style="margin-left: 1em;">Método</h2>
 	`;
 
 	let total = 0;
 	for (const item of items) {
 		//...
-		innerHTML += `<h3>${dindins[item.dindin_id].sabor}</h3> <h3 style="text-align: end;">${item.quantidade}</h3>`;
+		innerHTML += `<h3>${dindins[item.dindin_id].sabor}</h3> <h3 style="text-align: end;">${item.quantidade}</h3> ${iconMetodo[item.metodo]}`;
 		total += dindins[item.dindin_id].valor * item.quantidade;
 	}
 	innerHTML += '</div>'; //item_venda_grid

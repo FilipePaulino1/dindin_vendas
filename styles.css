@@ -49,6 +49,11 @@ body {
 	width: 15em;
 }
 
+.icon {
+	padding: 0px;
+	margin: 0px;
+}
+
 /*
 	Estilos p/ área de login
 */
@@ -157,7 +162,7 @@ body {
 
 .item_venda .item_venda_grid {
 	display: grid;
-	grid-template-columns: repeat(2, max-content);
+	grid-template-columns: repeat(3, max-content);
 }
 
 .item_venda_grid h2 {

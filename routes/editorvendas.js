@@ -86,7 +86,7 @@ async function cardVendasHora(promise, hora, vendas, itemVendas) {
 		innerHTML += `
 			<div class="item_venda">
 			<div class="item_venda_grid">
-			<h2>Sabor</h2> <h2>Quantidade</h2> <h2 style="margin-left: 1em;">Método</h2>
+			<h2>Sabor</h2> <h2>Quant</h2> <h2 style="margin-left: 1em;">Método</h2>
 		`;
 
 		let totalVenda = 0;

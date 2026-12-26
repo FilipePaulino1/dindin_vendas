@@ -13,10 +13,18 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 	let innerHTML = '<div id="horarios">';
 	innerHTML += `<h1>Vendas dia ${dia}-${mes}-${ano}</h1>`;
 
-	let totalDia = 0;
-	for (const venda of vendas) {
-		const card = await cardVenda(promise, venda, itemVendas);
+	//TODO: Get all horas from vendas
+	function horasToNumber(hora) {
+		return parseInt(hora.replace(':',''));
+	}
+	const horas = new Set(vendas
+		.map(venda => parseHoras(venda.dia))
+		.sort((a,b) => horasToNumber(a)-horasToNumber(b)));
 
+	let totalDia = 0;
+	for (const hora of horas) {
+		const vendasHora = vendas.filter(venda => parseHoras(venda.dia) === hora);
+		const card = await cardVendasHora(promise, hora, vendasHora, itemVendas);
 		innerHTML += card.innerHTML;
 		totalDia += card.total; 
 	}
@@ -50,51 +58,61 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 }
 
 const iconMetodo = {
-	null: '<h3 style="color: maroon; text-align: end;">desconhecido</h3>',
+	null: '<h3 style="color: maroon; text-align: end;">?</h3>',
 	'PIX': '<h3 style="color: green; text-align: end;">PIX</h3>',
 	'dinheiro': '<h3 class="icon" style="text-align: end;">💵</h3>',
 	'debito': '<h3 class="icon" style="text-align: end;">💳</h3>',
 	'credito': '<h3 class="icon" style="text-align: end;">💳</h3>'
 };
 
-async function cardVenda(promise, venda, itemVendas) {
+async function cardVendasHora(promise, hora, vendas, itemVendas) {
 	const dindins = await database.getDindins();
 
 	let innerHTML = "";
-
-	innerHTML += `
-	<div id="venda_${venda.venda_id}" class="venda">
-		<h2 class="horas">${parseHoras(venda.dia)}</h2>
-	`;
-
-	//Buscar os item_vendas com id de venda
-	const items = itemVendas.filter(i => i.venda_id === venda.venda_id);
-	innerHTML += `
-		<div class="item_venda">
-		<div class="item_venda_grid">
-		<h2>Sabor</h2> <h2>Quantidade</h2> <h2 style="margin-left: 1em;">Método</h2>
-	`;
-
 	let total = 0;
-	for (const item of items) {
-		//...
-		innerHTML += `<h3>${dindins[item.dindin_id].sabor}</h3> <h3 style="text-align: end;">${item.quantidade}</h3> ${iconMetodo[item.metodo]}`;
-		total += dindins[item.dindin_id].valor * item.quantidade;
-	}
-	innerHTML += '</div>'; //item_venda_grid
 
-	const desconto = venda.desconto || 0;
-	total -= desconto;
-	innerHTML += `<div style="display: flex; justify-content: flex-end; gap: 1em;"> <h3 style="align-self: start;">desconto: ${desconto.toFixed(2)}</h3> <h3> Total: ${total.toFixed(2)}</h3> <button id="delete_btn_${venda.venda_id}">&#128465</button> </div>`;
-	innerHTML += '</div>'; //item_venda
+	innerHTML += `
+	<div class="venda">
+		<h2 class="horas" style="margin-top: 0.1em;">${hora}</h2>
+		<div style="display: flex; flex-direction: column;">
+	`;
+
+	for (const venda of vendas) {
+		const items = itemVendas.filter(item => item.venda_id == venda.venda_id);
+
+		if (items.length == 0)
+			continue; //skip
+
+		innerHTML += `
+			<div class="item_venda">
+			<div class="item_venda_grid">
+			<h2>Sabor</h2> <h2>Quantidade</h2> <h2 style="margin-left: 1em;">Método</h2>
+		`;
+
+		let totalVenda = 0;
+		for (const item of items) {
+			innerHTML += `<h3>${dindins[item.dindin_id].sabor}</h3> <h3 style="text-align: end;">${item.quantidade}</h3> ${iconMetodo[item.metodo]}`;
+			totalVenda += dindins[item.dindin_id].valor * item.quantidade;
+		}
+		innerHTML += '</div>'; //item_venda_grid
+
+		const desconto = venda.desconto || 0;
+		totalVenda -= desconto;
+		total += totalVenda;
+		innerHTML += `<div style="display: flex; align-items: center; align-self: end; gap: 1em;"> <h3 style="align-self: start;">desconto: ${desconto.toFixed(2)}</h3> <h3> Total: ${totalVenda.toFixed(2)}</h3> <button id="delete_btn_${venda.venda_id}" style="height: 2em;">&#128465</button> </div>`;
+
+		innerHTML += '</div>'; //item_venda
+
+		promise.then(() => {
+			document.getElementById(`delete_btn_${venda.venda_id}`).addEventListener("click", event => {
+				deleting_vendaID = venda.venda_id;
+				document.getElementById("dlg_confirm").showModal();
+			});
+		});
+	}
+	innerHTML += "</div>";
 	innerHTML += '</div>'; //venda
 
-	promise.then(() => {
-		document.getElementById(`delete_btn_${venda.venda_id}`).addEventListener("click", event => {
-			deleting_vendaID = venda.venda_id;
-			document.getElementById("dlg_confirm").showModal();
-		});
-	});
 
 	return { innerHTML, total };
 }

@@ -126,23 +126,20 @@ body {
 */
 
 #horarios {
-	padding-left: 30px;
-	width: 90vw;
-	/*height: 100vh;*/
-	/*overflow: auto;*/
-
+	/*padding-left: 30px;*/
+	width: 98vw;
 	margin-bottom: 8rem; /* Bottom for FAB padding */
 }
 
 
 #horarios .venda {
 	display: flex;
-	align-items: stretch;
 	gap: 10px;
+	margin-bottom: 1.7rem;
 }
 
-.venda .horas {
-	width: 100px;
+.horas {
+	padding-left: 2em;
 	justify-content: end;
 }
 
@@ -155,9 +152,10 @@ body {
 
 	display: flex;
 	flex-direction: column;
+	/*width: max-content;*/
 
 	margin-bottom: 10px;
-	justify-content: start;
+	/*justify-content: start;*/
 }
 
 .item_venda .item_venda_grid {
@@ -166,6 +164,7 @@ body {
 }
 
 .item_venda_grid h2 {
+	margin-top: 0.2em;
 	margin-bottom: 0.1em;
 }
 

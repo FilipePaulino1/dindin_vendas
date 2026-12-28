@@ -181,7 +181,7 @@ function dialogConfirmDelete(promise) {
 		<h3>Você confirma a remoção desta venda?</h3>
 		<div id="err_message"></div>
 		<div id="dlg_loading" style="display: hidden; gap: 2em;"> <h4>Processando</h4> <div class="loader"></div> </div>
-		<div id="dlg_bottom" style="display: flex; gap: 2em;"> <button id="confirm_btn">Confirmar</button> <button id="cancel_btn">Cancelar</button> </div>
+		<div id="dlg_bottom" style="display: flex; gap: 2em;"> <button id="confirm_btn">Confirmar</button> <button id="cancel_btn" style="color: maroon;">Cancelar</button> </div>
 	</div>
 	</dialog>
 	`;

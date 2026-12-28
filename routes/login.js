@@ -24,7 +24,7 @@ export function routeLogin() {
 
 		<div style="padding: 0.2rem;"></div>
 
-		<div style="display:flex;flex-direction: column;">
+		<div style="display:flex; flex-direction: column; margin-bottom: 1em;">
 		<label style="align-self: start;">Apikey:</label>
 		<input type="text"
 		style = "width: min(25em, 70vw); height: 1.2em;"

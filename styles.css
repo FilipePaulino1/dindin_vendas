@@ -14,12 +14,19 @@ body {
 }
 
 button {
+	border-radius: 10px;
+
 	background-color: bisque;
 	padding: 5px;
 
 	font-size: 1.2rem;
 
 	transition: all 1s ease-out;
+}
+
+dialog {
+	border-radius: 12px;
+	background-color: beige;
 }
 
 
@@ -152,10 +159,14 @@ button {
 
 	display: flex;
 	flex-direction: column;
-	/*width: max-content;*/
 
 	margin-bottom: 10px;
-	/*justify-content: start;*/
+}
+
+@media (max-width: 500px) {
+	.venda {
+		font-size: 11.5px;
+	}
 }
 
 .item_venda .item_venda_grid {
@@ -182,6 +193,8 @@ button {
 }
 
 .fab {
+	border-radius: 20px;
+
 	position: fixed;
 	right: 2rem;
 	bottom: 2rem;

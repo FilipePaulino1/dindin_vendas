@@ -91,7 +91,7 @@ dialog {
 #calendar {
 	border-radius: 25px;
 	background-color: white;
-	width: min(500px, 90vw);
+	max-width: 98vw;
 	padding: 5px 20px;
 
 	display: grid;
@@ -108,17 +108,42 @@ dialog {
 }
 
 .cal_item {
-	container-type: inline-size;
+	/*container-type: inline-size;*/
+	display: flex;
+	width: 3rem;
+	flex-direction: column;
+	align-items: center;
 
+	font-size: 0.7rem;
 
-	/*aspect-ratio: 0.5;*/
 	border-radius: 5px;
 	background-color: antiquewhite;
 	color: black;
-	text-align: center;
-	align-items: center;
 
 	position: relative; /*Keep overlay inside button*/
+}
+
+@media (min-width: 600px) {
+	.cal_item {
+		width: 4rem;
+		font-size: 1rem;
+	}
+}
+
+.cal_item h1 {
+	font-weight: normal;
+	font-size: 3em;
+	margin: 1px;
+}
+
+.cal_item h2 {
+	font-size: 1em;
+	margin: 1px;
+}
+
+.cal_item p {
+	font-size: 1.3em;
+	margin: 1px;
 }
 
 .cal_item.disabled::after {

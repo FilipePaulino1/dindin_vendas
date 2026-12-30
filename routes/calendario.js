@@ -86,9 +86,9 @@ async function diaCard(dia, mes, ano, disabled) {
 	disabled = disabled ? "disabled" : "";
 	return `
 	<button class="cal_item ${disabled}" onclick="window.onClickDiaCard(${dia}, ${mes}, ${ano})" ${disabled}>
-		<span style="font-size: 80cqw;">${dia}</span>
-		<span style="font-size: 35cqw; text-align: center;">Vendas</span>
-		<span style="font-size: 60cqw;">${quantidade}</span>
+		<h1>${dia}</h1>
+		<h2>Vendas</h2>
+		<p>${quantidade}</p>
 	</button>`;
 }
 

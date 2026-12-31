@@ -101,7 +101,7 @@ dialog {
 	align-self: center;
 }
 
-#graph_mes, #graph_barras {
+.graph {
 	background-color: antiquewhite;
 	/*width: 100px;
 	height: 200px;*/

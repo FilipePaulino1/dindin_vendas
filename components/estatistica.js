@@ -1,4 +1,5 @@
 import { database } from "../database.js";
+import { parseHoras, sortHorasFn } from "../utils.js";
 
 const DINDINS_CORES = {
 	1: '#FFFFFF', //cremoso de coco
@@ -101,4 +102,58 @@ function totalDindinMes(dindin_id, itemVendasMes) {
 	return itemVendasMes
 		.filter(item => item.dindin_id == dindin_id)
 		.reduce((acc,item) => acc+item.quantidade, 0);
+}
+
+export async function estatisticaHorarios(ctx, dia, mes, ano) {
+	const todoMes = dia === null;
+
+	if (mes < 10) mes = '0'+mes;
+	if (!todoMes && dia < 10) dia = '0'+dia;
+
+	let pattern;
+	if (todoMes) {
+		//Exibir a estatistica de horarios de todo o mes
+		pattern = `${ano}-${mes}`;
+	} else {
+		pattern = `${ano}-${mes}-${dia}`;
+	}
+
+	const vendas = (await database.getVendas())
+		.filter(v => v.dia.startsWith(pattern));
+	
+	const itemVendas = await database.getItemVendas(vendas.map(v=>v.venda_id));
+
+	let horarios = [...new Set(vendas.map(v => parseHoras(v.dia)))].sort(sortHorasFn);
+	if (todoMes) {
+		//Agregar as vendas por horas
+		horarios = [...new Set(horarios.map(h => h.slice(0,2)+":00"))];
+	}
+
+	function filterVendas(venda, hora) {
+		if (todoMes)
+			return parseHoras(venda.dia).slice(0,2) === hora.slice(0,2);
+		else
+			return parseHoras(venda.dia) === hora;
+	}
+
+	const data = [];
+	for (const hora of horarios) {
+		const vendasHoraID = vendas
+			.filter(v => filterVendas(v, hora))
+			.map(v => v.venda_id);
+
+		const total = itemVendas
+			.filter(item => vendasHoraID.includes(item.venda_id))
+			.reduce((a,b) => a + b.quantidade, 0);
+
+		data.push(total);
+	}
+
+	new Chart(ctx, {
+		type: !todoMes ? 'line' : 'bar',
+		data: {
+			labels: horarios,
+			datasets: [{ data }]
+		}
+	});
 }

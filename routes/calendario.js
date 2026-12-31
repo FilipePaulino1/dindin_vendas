@@ -1,7 +1,7 @@
 import { database } from "../database.js";
 import { route } from "../routes.js";
 
-import { estatisticaVendas, grafoBarras } from "../components/estatistica.js";
+import { estatisticaVendas, grafoBarras, estatisticaHorarios } from "../components/estatistica.js";
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
@@ -60,12 +60,13 @@ export async function routeCalendario(mes, ano) {
 
 	innerHTML += `
 	<h2>Progressão de vendas do mês</h2>
-	<canvas id="graph_mes"></canvas>
-	`;
+	<div class="graph"><canvas id="graph_mes"></canvas></div>
 
-	innerHTML += `
 	<h2>Grafo de Barras</h2>
-	<canvas id="graph_barras"></canvas>
+	<div class="graph"><canvas id="graph_barras"></canvas></div>
+
+	<h2>Frequência de vendas p/ horário do mês</h2>
+	<div class="graph"><canvas id="graph_horarios"></canvas></div>
 	`;
 
 	innerHTML += "</div>";
@@ -74,6 +75,7 @@ export async function routeCalendario(mes, ano) {
 
 	await estatisticaVendas(document.getElementById("graph_mes").getContext("2d"), mes, ano);
 	await grafoBarras(document.getElementById("graph_barras").getContext("2d"), vendasMes);
+	await estatisticaHorarios(document.getElementById("graph_horarios").getContext("2d"), null, mes, ano);
 }
 
 async function diaCard(dia, mes, ano, disabled) {

@@ -1,4 +1,7 @@
 import { database } from "../database.js";
+import { parseHoras, sortHorasFn } from "../utils.js";
+
+import { estatisticaHorarios } from "../components/estatistica.js";
 
 var lastDia, lastMes, lastAno;
 
@@ -13,13 +16,9 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 	let innerHTML = '<div id="horarios">';
 	innerHTML += `<h1>Vendas dia ${dia}-${mes}-${ano}</h1>`;
 
-	//TODO: Get all horas from vendas
-	function horasToNumber(hora) {
-		return parseInt(hora.replace(':',''));
-	}
 	const horas = new Set(vendas
 		.map(venda => parseHoras(venda.dia))
-		.sort((a,b) => horasToNumber(a)-horasToNumber(b)));
+		.sort(sortHorasFn));
 
 	let totalDia = 0;
 	for (const hora of horas) {
@@ -31,6 +30,9 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 
 
 	innerHTML += `<div style="display: flex; gap: 1rem;"><h2>Total das vendas:</h2> <h2>${totalDia.toFixed(2)}</h2></div>`;
+
+	innerHTML += `<h2>Grafo da freq dos horários de venda</h2>`;
+	innerHTML += `<div style="background-color: antiquewhite; width: 85vw;"><canvas id="stats_hour"></canvas></div>`;
 
 	//Floating Action Button
 	innerHTML += fabVendas(promise);
@@ -49,6 +51,9 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 	document.getElementById("content").innerHTML = innerHTML;
 
 	resolved();
+
+	//Renderizar o grafo(chart) das freq de vendas por horas
+	await estatisticaHorarios(document.getElementById("stats_hour").getContext("2d"), dia, mes, ano);
 
 	lastDia = dia; lastMes = mes; lastAno = ano;
 
@@ -185,16 +190,6 @@ function dialogConfirmDelete(promise) {
 	</div>
 	</dialog>
 	`;
-}
-
-//Extrai as horas do formato PostgreSQL e converte ao fuso horário de Manaus
-function parseHoras(str) {
-	let horas = parseInt(str.slice(11, 13)) - 4;
-	const minutos = str.slice(14,16);
-
-	if (horas < 10) horas = '0'+horas;
-
-	return `${horas}:${minutos}`;
 }
 
 function selectMetodoComponent(id) {

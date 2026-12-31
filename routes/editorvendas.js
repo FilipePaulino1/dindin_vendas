@@ -29,7 +29,35 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 	}
 
 
-	innerHTML += `<div style="display: flex; gap: 1rem;"><h2>Total das vendas:</h2> <h2>${totalDia.toFixed(2)}</h2></div>`;
+
+
+	function getTotalMetodo(metodo) {
+		return itemVendas
+			.filter(item => item.metodo === metodo)
+			.reduce((acc, item) => acc + ((item.quantidade*dindins[item.dindin_id].valor) - vendas.find(v => v.venda_id === item.venda_id).desconto), 0);
+	}
+
+	innerHTML += `<div class="subtotal">`;
+
+	innerHTML += `<h2 style="margin-bottom: 2px;">Total das vendas:</h2> <h2 style="margin-bottom: 2px; margin-left: 1em;">${totalDia.toFixed(2)}</h2>`;
+
+	const totalDinheiro = getTotalMetodo("dinheiro");
+	if (totalDinheiro > 0)
+		innerHTML += `<h3 style="color:lime;">Dinheiro:</h3> <h3 style="color:white;">${totalDinheiro.toFixed(2)}</h3>`;
+
+	const totalPIX = getTotalMetodo("PIX");
+	if (totalPIX > 0)
+		innerHTML += `<h3 style="color:green;">PIX:</h3> <h3 style="color:white;">${totalPIX.toFixed(2)}</h3>`;
+
+	const totalDebito = getTotalMetodo("debito");
+	if (totalDebito > 0)
+		innerHTML += `<h3 style="color:aqua;">💳 débito:</h3> <h3 style="color:white;">${totalDebito.toFixed(2)}</h3>`;
+
+	const totalCredito = getTotalMetodo("credito");
+	if (totalDebito > 0)
+		innerHTML += `<h3 style="color:aqua;">💳 crédito:</h3> <h3 style="color:white;">${totalCredito.toFixed(2)}</h3>`;
+
+	innerHTML += "</div>";
 
 	innerHTML += `<h2>Grafo da freq dos horários de venda</h2>`;
 	innerHTML += `<div style="background-color: antiquewhite; width: 85vw;"><canvas id="stats_hour"></canvas></div>`;

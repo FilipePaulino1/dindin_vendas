@@ -41,6 +41,18 @@ dialog {
 }
 @keyframes l1 {to{transform: rotate(.5turn)}}
 
+.subtotal {
+	display: grid;
+	grid-template-columns: repeat(2, max-content);
+	margin-left: 4em;
+}
+
+.subtotal h3 {
+	margin: 0px;
+	margin-left: 1em;
+	text-align: end;
+}
+
 .dindin_btn {
 	background-color: yellow;
 	color: black;

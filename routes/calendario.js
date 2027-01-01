@@ -45,8 +45,7 @@ export async function routeCalendario(mes, ano) {
 
 	innerHTML += '</div>'; //id = calendar
 
-	const vendasMes = (await database.getVendas())
-		.filter(v => v.dia.startsWith(`${2026}-${mes < 10? '0'+mes : mes}`))
+	const vendasMes = (await database.getVendas(null, mes, ano))
 		.map(v => v.venda_id);
 
 	const totalDinheiro = await database.getTotalMetodo('dinheiro', vendasMes);

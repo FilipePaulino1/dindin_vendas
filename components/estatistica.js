@@ -15,12 +15,6 @@ const DINDINS_CORES = {
 };
 
 export async function estatisticaVendas(ctx, mes, ano) {
-	if (mes < 10) mes = '0'+mes;
-
-	const vendasMes = (await database.getVendas())
-		.filter(v => v.dia.startsWith(`${ano}-${mes}`));
-	const itemsVendas = await database.getItemVendas(vendasMes.map(v => v.venda_id));
-
 	const datasets = [];
 	const dindins = await database.getDindins();
 	for (const dindin in dindins) {
@@ -44,12 +38,10 @@ export async function estatisticaVendas(ctx, mes, ano) {
 	const diasDoMes = (new Date(ano, mes, 0)).getDate();
 	const labels = [];
 	for (let dia = 1; dia <= diasDoMes; dia++) {
-		const vendasDiaID = vendasMes
-			.filter(v => v.dia.startsWith(`${ano}-${mes}-${(dia < 10) ? '0'+dia : dia}`))
+		const vendasDiaID = (await database.getVendas(dia, mes, ano))
 			.map(v => v.venda_id);
 
-		const itemsDia = itemsVendas
-			.filter(item => vendasDiaID.includes(item.venda_id));
+		const itemsDia = await database.getItemVendas(vendasDiaID);
 
 		for (const dataset of datasets) {
 			dataset.data.push(somaDindinsDia(dataset.dindin_id, itemsDia));
@@ -107,21 +99,8 @@ function totalDindinMes(dindin_id, itemVendasMes) {
 export async function estatisticaHorarios(ctx, dia, mes, ano) {
 	const todoMes = dia === null;
 
-	if (mes < 10) mes = '0'+mes;
-	if (!todoMes && dia < 10) dia = '0'+dia;
-
-	let pattern;
-	if (todoMes) {
-		//Exibir a estatistica de horarios de todo o mes
-		pattern = `${ano}-${mes}`;
-	} else {
-		pattern = `${ano}-${mes}-${dia}`;
-	}
-
-	const vendas = (await database.getVendas())
-		.filter(v => v.dia.startsWith(pattern));
-	
-	const itemVendas = await database.getItemVendas(vendas.map(v=>v.venda_id));
+	const vendas = await database.getVendas(dia, mes, ano);
+	const itemVendas = await database.getItemVendas(vendas.map(v => v.venda_id));
 
 	let horarios = [...new Set(vendas.map(v => parseHoras(v.dia)))].sort(sortHorasFn);
 	if (todoMes) {

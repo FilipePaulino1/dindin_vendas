@@ -28,9 +28,6 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 		totalDia += card.total; 
 	}
 
-
-
-
 	function getTotalMetodo(metodo) {
 		return itemVendas
 			.filter(item => item.metodo === metodo)

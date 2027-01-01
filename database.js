@@ -2,6 +2,8 @@
  * API de acesso ao banco de dados dos dindins
  */
 
+import { filterDataFn } from "./utils.js";
+
 //TODO: Implementar caching durante a sessão ativa.
 export const database = {
 	get cliente() {
@@ -25,12 +27,9 @@ export const database = {
 			this._vendas = data;
 		}
 
-		if (dia && mes && ano) {
-			if (dia < 10) dia = '0'+dia;
-			if (mes < 10) mes = '0'+mes;
-
-			return this._vendas.filter(v => v.dia.startsWith(`${ano}-${mes}-${dia}`));
-		}
+		//É permitido 'dia' ser nulo, já que configura como buscar todas as vendas do mês
+		if (mes && ano)
+			return this._vendas.filter(v => filterDataFn(v.dia, dia, mes, ano));
 		else
 			return this._vendas;
 	},
@@ -70,8 +69,7 @@ export const database = {
 	async getTotalMes(mes, ano) {
 		if (mes < 10) mes = '0'+mes;
 
-		const vendasMes = (await this.getVendas())
-			.filter(v => v.dia.startsWith(`${ano}-${mes}`));
+		const vendasMes = await this.getVendas(null, mes, ano);
 
 		if (vendasMes.length === 0) {
 			return 0;

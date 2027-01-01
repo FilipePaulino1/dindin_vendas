@@ -2,7 +2,7 @@
  * API de acesso ao banco de dados dos dindins
  */
 
-import { filterDataFn } from "./utils.js";
+import { parseTimestamp } from "./utils.js";
 
 //TODO: Implementar caching durante a sessão ativa.
 export const database = {
@@ -24,12 +24,24 @@ export const database = {
 				.select()
 				.throwOnError();
 
+			//Desserializar o formato PostgreSQL 'timestampz' da coluna venda.dia para object Javascript
+			for (const venda of data) {
+				venda.data = parseTimestamp(venda.dia);
+				//Remover venda.dia já que não precisamos mais
+				delete venda.dia;
+			}
+
 			this._vendas = data;
 		}
 
 		//É permitido 'dia' ser nulo, já que configura como buscar todas as vendas do mês
 		if (mes && ano)
-			return this._vendas.filter(v => filterDataFn(v.dia, dia, mes, ano));
+			return this._vendas.filter(v => {
+				if (dia !== null)
+					return v.data.dia === dia && v.data.mes === mes && v.data.ano === ano;
+				else
+					return v.data.mes === mes && v.data.ano === ano;
+			});
 		else
 			return this._vendas;
 	},

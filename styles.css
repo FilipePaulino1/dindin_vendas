@@ -44,7 +44,6 @@ dialog {
 .subtotal {
 	display: grid;
 	grid-template-columns: repeat(2, max-content);
-	margin-left: 4em;
 }
 
 .subtotal h3 {

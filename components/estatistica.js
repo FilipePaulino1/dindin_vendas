@@ -1,5 +1,5 @@
 import { database } from "../database.js";
-import { parseHoras, sortHorasFn } from "../utils.js";
+import { sortHorasFn } from "../utils.js";
 
 const DINDINS_CORES = {
 	1: '#FFFFFF', //cremoso de coco
@@ -102,23 +102,23 @@ export async function estatisticaHorarios(ctx, dia, mes, ano) {
 	const vendas = await database.getVendas(dia, mes, ano);
 	const itemVendas = await database.getItemVendas(vendas.map(v => v.venda_id));
 
-	let horarios = [...new Set(vendas.map(v => parseHoras(v.dia)))].sort(sortHorasFn);
+	let horarios = [...new Set(vendas.map(v => v.data.horas))].sort(sortHorasFn);
 	if (todoMes) {
 		//Agregar as vendas por horas
 		horarios = [...new Set(horarios.map(h => h.slice(0,2)+":00"))];
 	}
 
-	function filterVendas(venda, hora) {
+	function filterVendas(venda, horas) {
 		if (todoMes)
-			return parseHoras(venda.dia).slice(0,2) === hora.slice(0,2);
+			return venda.data.horas.slice(0,2) === horas.slice(0,2);
 		else
-			return parseHoras(venda.dia) === hora;
+			return venda.data.horas === horas;
 	}
 
 	const data = [];
-	for (const hora of horarios) {
+	for (const horas of horarios) {
 		const vendasHoraID = vendas
-			.filter(v => filterVendas(v, hora))
+			.filter(v => filterVendas(v, horas))
 			.map(v => v.venda_id);
 
 		const total = itemVendas

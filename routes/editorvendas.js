@@ -1,5 +1,5 @@
 import { database } from "../database.js";
-import { parseHoras, sortHorasFn } from "../utils.js";
+import { sortHorasFn } from "../utils.js";
 
 import { estatisticaHorarios } from "../components/estatistica.js";
 
@@ -16,14 +16,14 @@ export async function routeEditorVendas(dia, mes, ano, scrollInViewVenda) {
 	let innerHTML = '<div id="horarios">';
 	innerHTML += `<h1>Vendas dia ${dia}-${mes}-${ano}</h1>`;
 
-	const horas = new Set(vendas
-		.map(venda => parseHoras(venda.dia))
+	const horarios = new Set(vendas
+		.map(venda => venda.data.horas)
 		.sort(sortHorasFn));
 
 	let totalDia = 0;
-	for (const hora of horas) {
-		const vendasHora = vendas.filter(venda => parseHoras(venda.dia) === hora);
-		const card = await cardVendasHora(promise, hora, vendasHora, itemVendas);
+	for (const horas of horarios) {
+		const vendasHora = vendas.filter(venda => venda.data.horas === horas);
+		const card = await cardVendasHoras(promise, horas, vendasHora, itemVendas);
 		innerHTML += card.innerHTML;
 		totalDia += card.total; 
 	}
@@ -95,7 +95,7 @@ const iconMetodo = {
 	'credito': '<h3 class="icon" style="text-align: end;">💳</h3>'
 };
 
-async function cardVendasHora(promise, hora, vendas, itemVendas) {
+async function cardVendasHoras(promise, horas, vendas, itemVendas) {
 	const dindins = await database.getDindins();
 
 	let innerHTML = "";
@@ -103,7 +103,7 @@ async function cardVendasHora(promise, hora, vendas, itemVendas) {
 
 	innerHTML += `
 	<div class="venda">
-		<h2 class="horas" style="margin-top: 0.1em;">${hora}</h2>
+		<h2 class="horas" style="margin-top: 0.1em;">${horas}</h2>
 		<div style="display: flex; flex-direction: column;">
 	`;
 
@@ -292,7 +292,7 @@ async function dialogNewVenda(promise, dia, mes, ano) {
 				showError("Você precisa inserir pelo menos um dindin na venda");
 				return;
 			} else if (horas == "") {
-				showError("Você precisa inserir a hora da venda");
+				showError("Você precisa inserir as horas da venda");
 				return;
 			} else if (desconto < 0) {
 				showError("desconto não pode ser um número negativo");
